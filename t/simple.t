@@ -1,0 +1,32 @@
+#!perl
+
+use Test2::V0;
+
+use Dist::CycloneDX;
+
+subtest "dist + version" => sub {
+
+    my $cdx = Dist::CycloneDX->new(
+        name => 'Moo',
+        version => '2.000000',
+    );
+
+    ok $cdx;
+
+    note $cdx->component->to_string;
+
+};
+
+subtest "dist" => sub {
+
+    my $cdx = Dist::CycloneDX->new(
+        name => 'Moo',
+    );
+
+    ok $cdx;
+
+    note $cdx->component->to_string;
+
+};
+
+done_testing;
