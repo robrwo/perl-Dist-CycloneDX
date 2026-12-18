@@ -7,6 +7,8 @@ Revision history for {{$dist->name}}:
   [Bug Fixes]
   - Use the correct resources to identify x_ resources.
 
+  - Change the "website" resource to "distribution".
+
   [Documentation]
   - Add @leont as a contributor, for helpful suggestions and feedback.
 

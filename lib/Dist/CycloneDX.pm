@@ -195,7 +195,7 @@ sub _build_component($self) {
 # SPDX-SnippetBegin
 
     my @externs = (
-        SBOM::CycloneDX::ExternalReference->new( type => 'website',             url => "https://metacpan.org/dist/${dist}" ),
+        SBOM::CycloneDX::ExternalReference->new( type => 'distribution',        url => "https://metacpan.org/dist/${dist}" ),
         SBOM::CycloneDX::ExternalReference->new( type => 'documentation',       url => "https://metacpan.org/pod/${module}" ),
         SBOM::CycloneDX::ExternalReference->new( type => 'source-distribution', url => $meta->{download_url} ),
     );

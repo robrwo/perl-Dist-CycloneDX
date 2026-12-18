@@ -27,6 +27,7 @@ Changes for version v0.1.1 (2026-12-18)
     - Remove the use of Hash::Case::Lower for querying resources.
 - Bug Fixes
     - Use the correct resources to identify x\_ resources.
+    - Change the "website" resource to "distribution".
 - Documentation
     - Add @leont as a contributor, for helpful suggestions and feedback.
 
