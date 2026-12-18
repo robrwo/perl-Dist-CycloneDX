@@ -29,4 +29,18 @@ subtest "dist" => sub {
 
 };
 
+subtest "dist with module" => sub {
+
+    my $cdx = Dist::CycloneDX->new(
+        name   => 'Moo',
+        module => 'Moo::Role',
+    );
+
+    ok $cdx;
+
+    note $cdx->component->to_string;
+
+};
+
+
 done_testing;

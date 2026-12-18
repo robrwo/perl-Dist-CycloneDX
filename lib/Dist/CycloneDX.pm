@@ -89,7 +89,9 @@ This is an optional module name.
 
 By default, it will be derived from the L</name>.
 
-It is only used for loading a module to determine the currently-installed version.
+It is used for loading a module to determine the currently-installed version.
+
+If it is different from the distributions main module, then a documentation link will be added for it.
 
 =cut
 
@@ -189,6 +191,11 @@ sub _build_component($self) {
         SBOM::CycloneDX::ExternalReference->new( type => 'documentation',       url => "https://metacpan.org/pod/${module}" ),
         SBOM::CycloneDX::ExternalReference->new( type => 'source-distribution', url => $meta->{download_url} ),
     );
+
+    if ( $module ne $self->module ) {
+        push @externs,
+          SBOM::CycloneDX::ExternalReference->new( type => 'documentation', url => "https://metacpan.org/pod/" . $self->module ),;
+    }
 
     if ( $meta->{changes_file} ) {
         push @externs,
