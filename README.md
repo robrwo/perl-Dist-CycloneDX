@@ -23,6 +23,8 @@ This module generates a [SBOM::CycloneDX::Component](https://metacpan.org/pod/SB
 
 Changes for version v0.1.1 (2026-12-18)
 
+- Enhancements
+    - Remove the use of Hash::Case::Lower for querying resources.
 - Bug Fixes
     - Use the correct resources to identify x\_ resources.
 
@@ -33,7 +35,6 @@ See the `Changes` file for more details.
 This module lists the following modules as runtime dependencies:
 
 - [Email::Address::XS](https://metacpan.org/pod/Email%3A%3AAddress%3A%3AXS)
-- [Hash::Case::Lower](https://metacpan.org/pod/Hash%3A%3ACase%3A%3ALower)
 - [JSON::MaybeXS](https://metacpan.org/pod/JSON%3A%3AMaybeXS)
 - [LWP::UserAgent](https://metacpan.org/pod/LWP%3A%3AUserAgent)
 - [Module::Load](https://metacpan.org/pod/Module%3A%3ALoad)

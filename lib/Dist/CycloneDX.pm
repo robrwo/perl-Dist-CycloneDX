@@ -4,7 +4,6 @@ use v5.24;
 use Moo;
 
 use Email::Address::XS;
-use Hash::Case::Lower;
 use LWP::UserAgent;
 use Module::Load qw( load );
 use JSON::MaybeXS qw( decode_json );
@@ -180,12 +179,12 @@ sub _build_component($self) {
     my $dist   = $purl->name;
     my $module = $meta->{main_module};
 
-    tie my (%simple_resource), "Hash::Case::Lower";
-
 # Based on Dist::Zilla::Plugin::CycloneDX
 # SPDX-SnippetBegin
 # SPDX-SnippetCopyrightText: 2026 Leon Timmermans
 # SPDX-License-Identifier: Artistic-1.0-Perl OR GPL-1.0-or-later
+
+    my %simple_resource;
 
     $simple_resource{$_} = "website"          for qw( homepage );
     $simple_resource{$_} = "mailing-list"     for qw( x_mailing_list x_mailing_list );
@@ -222,7 +221,7 @@ sub _build_component($self) {
     }
 
     for my $key ( keys %simple_resource ) {
-        if ( my $url = $res->{$key} // $res->{ ucfirst $key } // $res->{ ucfirst( $key =~ s/^x_//r ) } ) {
+        if ( my $url = $res->{$key} ) {
             push @externs, SBOM::CycloneDX::ExternalReference->new( type => $simple_resource{$key}, url => $url );
         }
     }

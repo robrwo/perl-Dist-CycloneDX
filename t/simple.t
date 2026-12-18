@@ -42,5 +42,18 @@ subtest "dist with module" => sub {
 
 };
 
+subtest "dist + version with security_contact" => sub {
+
+    my $cdx = Dist::CycloneDX->new(
+        name => 'Dist-CycloneDX',
+        version => 'v0.1.0',
+    );
+
+    ok $cdx;
+
+    note $cdx->component->to_string;
+
+};
+
 
 done_testing;
