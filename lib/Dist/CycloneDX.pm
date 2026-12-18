@@ -93,6 +93,7 @@ has component => (
     is      => 'lazy',
     isa     => InstanceOf ['SBOM::CycloneDX::Component'],
     builder => \&_build_component,
+    init_arg => undef,
 );
 
 sub _build_component($self) {
