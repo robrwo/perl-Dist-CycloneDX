@@ -21,6 +21,37 @@ use experimental qw( signatures );
 
 our $VERSION = 'v0.1.0';
 
+# ABSTRACT: Generate CycloneDX components from module metadata
+
+=begin :prelude
+
+=for stopwords SBOM CycloneDX
+
+=end :prelude
+
+=head1 SYNOPSIS
+
+    my $bom = ... # SBOM::CycloneDX object
+
+    my $compoent = Dist::CycloneDX->new(
+        name    => 'Moo',
+        version => '2.000000',
+    );
+
+    $bom->components->add($component);
+
+=head1 DESCRIPTION
+
+This module generates a L<SBOM::CycloneDX::Component> for a Perl distribution, based on metadata downloaded from L<MetaCPAN|https://metacpan.org>.
+
+=attr user_agent
+
+This is a L<LWP::UserAgent>.
+
+A default one will be used, but you may override this with one that caches GET  requests.
+
+=cut
+
 has user_agent => (
     is      => 'lazy',
     isa     => InstanceOf [qw( LWP::UserAgent )],
@@ -40,11 +71,27 @@ my $version_re = qr{ v? ( [0-9]+ ( \. [0-9]+ )* ) }xmns;
 
 # SPDX-SnippetEnd
 
+=attr name
+
+This is the distribution name (without the version).
+
+=cut
+
 has name => (
     is       => 'ro',
     isa      => StrMatch [$name_re],
     required => 1,
 );
+
+=attr module
+
+This is an optional module name.
+
+By default, it will be derived from the L</name>.
+
+It is only used for loading a module to determine the currently-installed version.
+
+=cut
 
 has module => (
     is       => 'lazy',
@@ -54,6 +101,14 @@ has module => (
     }
 );
 
+=attr version
+
+This is the optional module version.
+
+When omitted, the currently installed module version will be used.
+
+=cut
+
 has version => (
     is        => 'lazy',
     isa       => StrMatch [$version_re],
@@ -62,6 +117,12 @@ has version => (
         return $module->VERSION;
     }
 );
+
+=attr metadata
+
+This is the metadata retrieved from the MetaCPAN API.
+
+=cut
 
 has metadata => (
     is  => 'lazy',
@@ -88,6 +149,12 @@ sub _get_metadata_from_metacpan($self) {
 
     return $data;
 }
+
+=attr component
+
+This is the component generated from the L</metadata>.
+
+=cut
 
 has component => (
     is      => 'lazy',
@@ -162,5 +229,11 @@ sub _build_component($self) {
 
     return $component;
 }
+
+=head1 SEE ALSO
+
+L<SBOM::CycloneDX>
+
+=cut
 
 1;
