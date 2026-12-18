@@ -16,6 +16,7 @@ requires "Types::Common" => "0";
 requires "URI::PackageURL" => "0";
 requires "URI::Template" => "0";
 requires "experimental" => "0";
+requires "namespace::clean" => "0";
 requires "perl" => "v5.24.0";
 recommends "LWP::UserAgent" => "6.83";
 recommends "Module::Load" => "0.40";

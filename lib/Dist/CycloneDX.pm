@@ -21,6 +21,8 @@ use experimental qw( signatures );
 
 our $VERSION = 'v0.1.0';
 
+use namespace::clean;
+
 # ABSTRACT: Generate CycloneDX components from module metadata
 
 =begin :prelude

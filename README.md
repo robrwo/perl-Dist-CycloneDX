@@ -38,6 +38,7 @@ This module lists the following modules as runtime dependencies:
 - [URI::PackageURL](https://metacpan.org/pod/URI%3A%3APackageURL)
 - [URI::Template](https://metacpan.org/pod/URI%3A%3ATemplate)
 - [experimental](https://metacpan.org/pod/experimental)
+- [namespace::clean](https://metacpan.org/pod/namespace%3A%3Aclean)
 - [perl](https://metacpan.org/pod/perl) version v5.24.0 or later
 
 See the `cpanfile` file for the full list of prerequisites.
