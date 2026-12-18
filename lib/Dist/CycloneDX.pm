@@ -5,7 +5,7 @@ use Moo;
 
 use Email::Address::XS;
 use Hash::Case::Lower;
-use Module::Load  qw( load );
+use LWP::UserAgent;
 use JSON::MaybeXS qw( decode_json );
 use SBOM::CycloneDX::Component;
 use SBOM::CycloneDX::License;
@@ -22,10 +22,9 @@ our $VERSION = 'v0.1.0';
 
 has user_agent => (
     is      => 'lazy',
-    isa     => InstanceOf [qw( HTTP::Tiny LWP::UserAgent )],
+    isa     => InstanceOf [qw( LWP::UserAgent )],
     builder => sub($self) {
-        load "HTTP::Tiny";
-        return HTTP::Tiny->new;
+        return LWP::UserAgent->new( timeout => 10 );
     },
 );
 
@@ -71,16 +70,10 @@ sub _get_metadata_from_metacpan($self) {
 
     my $data;
 
-    if ( $self->user_agent->isa("HTTP::Tiny") ) {
-        my $res = $self->user_agent->get( $uri, { headers => { @headers } } ) or return undef;
-        return undef unless $res->{success};
-        $data = decode_json( $res->{content} );
-    }
-    else {
-        my $res = $self->user_agent->get( $uri, \@headers ) or return undef;
-        return undef unless $res->is_success;
-        $data = decode_json( $res->decoded_content );
-    }
+    my $res = $self->user_agent->get( $uri, @headers ) or return undef;
+    return undef unless $res->is_success;
+
+    $data = decode_json( $res->decoded_content );
 
     if ($self->has_version) {
         $data = $data->{hits}{hits}[0]->{_source};
