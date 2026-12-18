@@ -30,6 +30,7 @@ on 'test' => sub {
   requires "IO::Handle" => "0";
   requires "IPC::Open3" => "0";
   requires "Module::Metadata" => "0";
+  requires "Test2::Require::Internet" => "0";
   requires "Test2::V0" => "0";
   requires "Test::More" => "0";
   requires "strict" => "0";

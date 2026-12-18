@@ -1,6 +1,8 @@
 Revision history for {{$dist->name}}:
 
 {{$NEXT}}
+  [Tests]
+  - Declare that internet is required for looking up data on metacpan.
 
 v0.1.1    2026-12-18 23:36:45+00:00 Europe/London
   [Enhancements]

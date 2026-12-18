@@ -1,6 +1,7 @@
 #!perl
 
 use Test2::V0;
+use Test2::Require::Internet qw( fastapi.metacpan.org 443 );
 
 use Dist::CycloneDX;
 
