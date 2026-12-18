@@ -27,7 +27,7 @@ use namespace::clean;
 
 =begin :prelude
 
-=for stopwords SBOM CycloneDX
+=for stopwords SBOM CycloneDX MetaCPAN
 
 =end :prelude
 
