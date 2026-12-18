@@ -29,7 +29,7 @@ has user_agent => (
     },
 );
 
-# Based on Types::Dist DistVersion but the version is optional
+# Based on Types::Dist DistName and DistVersion
 # SPDX-SnippetBegin
 # SPDX-SnippetCopyrightText: 2019 by Renee Baecker
 # SPDX-License-Identifier: The Artistic License 2.0 (GPL Compatible)
