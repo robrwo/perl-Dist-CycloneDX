@@ -6,6 +6,7 @@ use Moo;
 use Email::Address::XS;
 use Hash::Case::Lower;
 use LWP::UserAgent;
+use Module::Load qw( load );
 use JSON::MaybeXS qw( decode_json );
 use SBOM::CycloneDX::Component;
 use SBOM::CycloneDX::License;
@@ -34,6 +35,7 @@ has user_agent => (
 # SPDX-License-Identifier: The Artistic License 2.0 (GPL Compatible)
 
 my $name_re    = qr{ ([A-Za-z][A-Za-z0-9]*) ( - [A-Za-z0-9]+ )* }xmns;
+my $module_re  = qr{ ([A-Za-z][A-Za-z0-9]*) ( :: [A-Za-z0-9]+ )* }xmns;
 my $version_re = qr{ v? ( [0-9]+ ( \. [0-9]+ )* ) }xmns;
 
 # SPDX-SnippetEnd
@@ -44,10 +46,21 @@ has name => (
     required => 1,
 );
 
+has module => (
+    is       => 'lazy',
+    isa      => StrMatch [$module_re],
+    builder  => sub($self) {
+        return $self->name =~ s/\-/::/gr;
+    }
+);
+
 has version => (
-    is        => 'ro',
+    is        => 'lazy',
     isa       => StrMatch [$version_re],
-    predicate => 1,
+    builder   => sub($self) {
+        load( my $module = $self->module );
+        return $module->VERSION;
+    }
 );
 
 has metadata => (
@@ -58,13 +71,9 @@ has metadata => (
 
 sub _get_metadata_from_metacpan($self) {
 
-    my $tmpl = URI::Template->new(
-        $self->has_version
-        ? "https://fastapi.metacpan.org/release/_search?q=distribution:{dist}+AND+version:{version}"
-        : "https://fastapi.metacpan.org/release/{dist}"
-    );
+    my $tmpl = URI::Template->new( "https://fastapi.metacpan.org/release/_search?q=distribution:{dist}+AND+version:{version}" );
 
-    my $uri = $tmpl->process( dist => $self->name, version => $self->has_version ? $self->version : undef );
+    my $uri = $tmpl->process( dist => $self->name, version => $self->version );
 
     my @headers = ( Accept => 'application/json', 'User-Agent' => sprintf( 'Perl-%s-%s', __PACKAGE__, $VERSION ), );
 
@@ -75,9 +84,7 @@ sub _get_metadata_from_metacpan($self) {
 
     $data = decode_json( $res->decoded_content );
 
-    if ($self->has_version) {
-        $data = $data->{hits}{hits}[0]->{_source};
-    }
+    $data = $data->{hits}{hits}[0]->{_source};
 
     return $data;
 }
@@ -95,7 +102,7 @@ sub _build_component($self) {
     my $purl = URI::PackageURL->new(
         type    => 'cpan',
         name    => $meta->{distribution},
-        version => $self->has_version ? $self->version : $meta->{version},
+        version => $meta->{version},
     );
 
     my $dist   = $purl->name;
