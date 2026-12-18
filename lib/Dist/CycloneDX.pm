@@ -180,11 +180,18 @@ sub _build_component($self) {
 
     tie my (%simple_resource), "Hash::Case::Lower";
 
+# Based on Dist::Zilla::Plugin::CycloneDX
+# SPDX-SnippetBegin
+# SPDX-SnippetCopyrightText: 2026 Leon Timmermans
+# SPDX-License-Identifier: Artistic-1.0-Perl OR GPL-1.0-or-later
+
     $simple_resource{$_} = "website"          for qw( homepage );
     $simple_resource{$_} = "mailing-list"     for qw( x_mailing_list x_mailing_list );
     $simple_resource{$_} = "social"           for qw( x_mastodon x_twitter );
     $simple_resource{$_} = "documentation"    for qw( x_wiki );
     $simple_resource{$_} = "security-contact" for qw( x_security_contact );
+
+# SPDX-SnippetBegin
 
     my @externs = (
         SBOM::CycloneDX::ExternalReference->new( type => 'website',             url => "https://metacpan.org/dist/${dist}" ),
