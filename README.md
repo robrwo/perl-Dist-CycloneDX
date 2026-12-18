@@ -38,7 +38,7 @@ This module lists the following modules as runtime dependencies:
 - [URI::PackageURL](https://metacpan.org/pod/URI%3A%3APackageURL)
 - [URI::Template](https://metacpan.org/pod/URI%3A%3ATemplate)
 - [experimental](https://metacpan.org/pod/experimental)
-- [perl](https://metacpan.org/pod/perl) version v5.20.0 or later
+- [perl](https://metacpan.org/pod/perl) version v5.24.0 or later
 
 See the `cpanfile` file for the full list of prerequisites.
 
@@ -79,7 +79,7 @@ For more information, see [How to install CPAN modules](https://www.cpan.org/mod
 
 Only the latest version of this module will be supported.
 
-This module requires Perl v5.20 or later.
+This module requires Perl v5.24 or later.
 Future releases may only support Perl versions released in the last ten (10) years.
 
 ## Reporting Bugs and Submitting Feature Requests

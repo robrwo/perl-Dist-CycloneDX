@@ -1,6 +1,6 @@
 package Dist::CycloneDX;
 
-use v5.20;
+use v5.24;
 use Moo;
 
 use Email::Address::XS;
@@ -252,7 +252,7 @@ L<SBOM::CycloneDX>
 
 Only the latest version of this module will be supported.
 
-This module requires Perl v5.20 or later.
+This module requires Perl v5.24 or later.
 Future releases may only support Perl versions released in the last ten (10) years.
 
 =head2 Reporting Bugs and Submitting Feature Requests
