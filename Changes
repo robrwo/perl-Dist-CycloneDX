@@ -1,6 +1,8 @@
 Revision history for {{$dist->name}}:
 
 {{$NEXT}}
+  [Bug Fixes]
+  - Use the correct resources to identify x_ resources.
 
 v0.1.0    2026-12-18 23:07:39+00:00 Europe/London
   - Initial version released.

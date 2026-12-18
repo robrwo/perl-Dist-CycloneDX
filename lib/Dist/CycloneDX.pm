@@ -211,7 +211,7 @@ sub _build_component($self) {
           SBOM::CycloneDX::ExternalReference->new( type => 'release-notes', url => "https://metacpan.org/dist/${dist}/changes" );
     }
 
-    my $res = $meta->{resources};
+    my $res = $meta->{metadata}{resources};
 
     if ( my $repo = $res->{repository} ) {
         push @externs, SBOM::CycloneDX::ExternalReference->new( type => 'vcs', url => $repo->{web} || $repo->{url} );
