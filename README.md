@@ -27,6 +27,8 @@ Changes for version v0.1.1 (2026-12-18)
     - Remove the use of Hash::Case::Lower for querying resources.
 - Bug Fixes
     - Use the correct resources to identify x\_ resources.
+- Documentation
+    - Add @leont as a contributor, for helpful suggestions and feedback.
 
 See the `Changes` file for more details.
 
@@ -113,6 +115,10 @@ and may be cloned from [https://github.com/robrwo/perl-Dist-CycloneDX.git](https
 # AUTHOR
 
 Robert Rothenberg <perl@rhizomnic.com>
+
+# CONTRIBUTOR
+
+Leon Timmermans <fawaka@gmail.com>
 
 # COPYRIGHT AND LICENSE
 
