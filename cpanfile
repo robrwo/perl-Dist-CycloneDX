@@ -16,6 +16,7 @@ requires "namespace::clean" => "0";
 requires "perl" => "v5.24.0";
 recommends "LWP::UserAgent" => "6.83";
 recommends "Module::Load" => "0.40";
+recommends "URI" => "5.36";
 
 on 'build' => sub {
   recommends "ExtUtils::MakeMaker" => "7.22";
