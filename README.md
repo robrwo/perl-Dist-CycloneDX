@@ -25,6 +25,7 @@ Changes for version v0.1.2 (2026-12-18)
 
 - Tests
     - Declare that internet is required for looking up data on metacpan.
+    - Improve diagnostics for the prereqs report.
 
 See the `Changes` file for more details.
 
@@ -37,10 +38,7 @@ This module lists the following modules as runtime dependencies:
 - [LWP::UserAgent](https://metacpan.org/pod/LWP%3A%3AUserAgent)
 - [Module::Load](https://metacpan.org/pod/Module%3A%3ALoad)
 - [Moo](https://metacpan.org/pod/Moo)
-- [SBOM::CycloneDX::Component](https://metacpan.org/pod/SBOM%3A%3ACycloneDX%3A%3AComponent)
-- [SBOM::CycloneDX::License](https://metacpan.org/pod/SBOM%3A%3ACycloneDX%3A%3ALicense)
-- [SBOM::CycloneDX::OrganizationalContact](https://metacpan.org/pod/SBOM%3A%3ACycloneDX%3A%3AOrganizationalContact)
-- [SBOM::CycloneDX::Util](https://metacpan.org/pod/SBOM%3A%3ACycloneDX%3A%3AUtil)
+- [SBOM::CycloneDX](https://metacpan.org/pod/SBOM%3A%3ACycloneDX) version 1.09 or later
 - [Scalar::Util](https://metacpan.org/pod/Scalar%3A%3AUtil)
 - [Types::Common](https://metacpan.org/pod/Types%3A%3ACommon)
 - [URI::PackageURL](https://metacpan.org/pod/URI%3A%3APackageURL)

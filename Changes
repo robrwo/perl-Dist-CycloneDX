@@ -4,6 +4,8 @@ Revision history for {{$dist->name}}:
   [Tests]
   - Declare that internet is required for looking up data on metacpan.
 
+  - Improve diagnostics for the prereqs report.
+
 v0.1.1    2026-12-18 23:36:45+00:00 Europe/London
   [Enhancements]
   - Remove the use of Hash::Case::Lower for querying resources.

@@ -7,6 +7,7 @@ use Email::Address::XS;
 use LWP::UserAgent;
 use Module::Load qw( load );
 use JSON::MaybeXS qw( decode_json );
+use SBOM::CycloneDX 1.09;
 use SBOM::CycloneDX::Component;
 use SBOM::CycloneDX::License;
 use SBOM::CycloneDX::OrganizationalContact;
