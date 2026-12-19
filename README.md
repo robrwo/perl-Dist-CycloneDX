@@ -23,6 +23,8 @@ This module generates a [SBOM::CycloneDX::Component](https://metacpan.org/pod/SB
 
 Changes for version v0.1.2 (2026-12-18)
 
+- Bug Fixes
+    - Specified a minimum version of Moo.
 - Tests
     - Declare that internet is required for looking up data on metacpan.
     - Improve diagnostics for the prereqs report.
@@ -37,7 +39,7 @@ This module lists the following modules as runtime dependencies:
 - [JSON::MaybeXS](https://metacpan.org/pod/JSON%3A%3AMaybeXS)
 - [LWP::UserAgent](https://metacpan.org/pod/LWP%3A%3AUserAgent)
 - [Module::Load](https://metacpan.org/pod/Module%3A%3ALoad)
-- [Moo](https://metacpan.org/pod/Moo)
+- [Moo](https://metacpan.org/pod/Moo) version 1 or later
 - [SBOM::CycloneDX](https://metacpan.org/pod/SBOM%3A%3ACycloneDX) version 1.09 or later
 - [Scalar::Util](https://metacpan.org/pod/Scalar%3A%3AUtil)
 - [Types::Common](https://metacpan.org/pod/Types%3A%3ACommon)

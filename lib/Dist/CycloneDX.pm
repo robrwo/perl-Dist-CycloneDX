@@ -1,7 +1,7 @@
 package Dist::CycloneDX;
 
 use v5.24;
-use Moo;
+use Moo 1;
 
 use Email::Address::XS;
 use LWP::UserAgent;
