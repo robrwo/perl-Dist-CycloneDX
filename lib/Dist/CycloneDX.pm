@@ -193,7 +193,7 @@ sub _build_component($self) {
     $simple_resource{$_} = "documentation"    for qw( x_wiki );
     $simple_resource{$_} = "security-contact" for qw( x_security_contact );
 
-# SPDX-SnippetBegin
+# SPDX-SnippetEnd
 
     my @externs = (
         SBOM::CycloneDX::ExternalReference->new( type => 'distribution',        url => "https://metacpan.org/dist/${dist}" ),
