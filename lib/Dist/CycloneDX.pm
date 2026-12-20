@@ -68,9 +68,9 @@ has user_agent => (
 # SPDX-SnippetCopyrightText: 2019 by Renee Baecker
 # SPDX-License-Identifier: The Artistic License 2.0 (GPL Compatible)
 
-my $name_re    = qr{ ([A-Za-z][A-Za-z0-9]*) ( - [A-Za-z0-9]+ )* }xmns;
-my $module_re  = qr{ ([A-Za-z][A-Za-z0-9]*) ( :: [A-Za-z0-9]+ )* }xmns;
-my $version_re = qr{ v? ( [0-9]+ ( \. [0-9]+ )* ) }xmns;
+my $name_re    = qr{ \A ([A-Za-z][A-Za-z0-9]*) ( - [A-Za-z0-9]+ )* \z }xmns;
+my $module_re  = qr{ \A ([A-Za-z][A-Za-z0-9]*) ( :: [A-Za-z0-9]+ )* \z }xmns;
+my $version_re = qr{ \A v? ( [0-9]+ ( \. [0-9]+ )* ) \z }xmns;
 
 # SPDX-SnippetEnd
 
