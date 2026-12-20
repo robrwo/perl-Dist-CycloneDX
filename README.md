@@ -19,20 +19,6 @@ $bom->components->add($component);
 
 This module generates a [SBOM::CycloneDX::Component](https://metacpan.org/pod/SBOM%3A%3ACycloneDX%3A%3AComponent) for a Perl distribution, based on metadata downloaded from [MetaCPAN](https://metacpan.org).
 
-# RECENT CHANGES
-
-Changes for version v0.1.2 (2026-12-20)
-
-- Bug Fixes
-    - Specified a minimum version of Moo.
-    - Check that API results returnened something.
-- Tests
-    - Declare that internet is required for looking up data on metacpan.
-    - Improve diagnostics for the prereqs report.
-    - Added an alternative test script that does not require internet access.
-
-See the `Changes` file for more details.
-
 # REQUIREMENTS
 
 This module lists the following modules as runtime dependencies:
