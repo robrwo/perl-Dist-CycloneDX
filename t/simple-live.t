@@ -57,4 +57,18 @@ subtest "dist + version with security_contact" => sub {
 };
 
 
+subtest "dist for unauthorised release" => sub {
+
+    my $cdx = Dist::CycloneDX->new(
+        name    => 'Net-IDN-Encode',
+        version => '2.501',
+        author  => 'ETHER',
+    );
+
+    ok $cdx;
+
+    note $cdx->component->to_string;
+
+};
+
 done_testing;

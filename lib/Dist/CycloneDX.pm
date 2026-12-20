@@ -123,6 +123,33 @@ has version => (
     }
 );
 
+=attr author
+
+An optional CPAN author id.
+
+If an author is specified, then that author will be used to identify the module.
+Unauthorised releases will be accepted.
+
+This is useful for cases where another author uploaded a fix for an otherwise abandoned module, e.g.
+
+    my $compoent = Dist::CycloneDX->new(
+        name    => 'Net-IDN-Encode',
+        version => '2.501',
+        author  => 'ETHER',
+    );
+
+=attr has_author
+
+Returns true if an L</author> was specified.
+
+=cut
+
+has author => (
+    is        => 'ro',
+    isa       => StrMatch [ qr/ \A [A-Z]+ \z/axmns ],
+    predicate => 1,
+);
+
 =attr metadata
 
 This is the metadata retrieved from the MetaCPAN API.
@@ -155,7 +182,16 @@ sub _get_metadata_from_metacpan($self) {
 
     croak "${name}-${ver} not found" unless $data->{hits} && $data->{hits}{total};
 
-    my @hits = grep { $_->{authorized} } grep { $_->{distribution} eq $name } map { $_->{_source} } $data->{hits}{hits}->@*;
+    my sub _filter($hit) {
+
+        if ($self->has_author) {
+            return $hit->{author} eq $self->author;
+        }
+
+        return $hit->{authorized};
+    }
+
+    my @hits = grep { _filter($_) } grep { $_->{distribution} eq $name } map { $_->{_source} } $data->{hits}{hits}->@*;
 
     croak "multiple ${name}-${ver} matched" if @hits > 1;
 
@@ -185,6 +221,9 @@ sub _build_component($self) {
         type    => 'cpan',
         name    => $meta->{distribution},
         version => $meta->{version},
+        qualifiers => {
+            $self->has_author ? ( author => $self->author ) : (),
+        },
     );
 
     my $dist   = $purl->name;

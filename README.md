@@ -25,8 +25,10 @@ Changes for version v0.1.4 (2026-12-20)
 
 - Security
     - Updated the validation to ensure the distribution name is not part of a filename, and prevent code execution when a version is omitted. (CVE-2026-156382)
+- Enhancements
+    - An optional author can be specified.
 - Bug Fixes
-    - Filter out unauthorised releases.
+    - Filter out unauthorised releases by default.
     - Check that there are not multiple releases.
 
 See the `Changes` file for more details.
