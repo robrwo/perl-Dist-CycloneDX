@@ -21,7 +21,7 @@ This module generates a [SBOM::CycloneDX::Component](https://metacpan.org/pod/SB
 
 # RECENT CHANGES
 
-Changes for version v0.1.4 (2026-12-20)
+Changes for version v0.2.0 (2026-12-20)
 
 - Security
     - Updated the validation to ensure the distribution name is not part of a filename, and prevent code execution when a version is omitted. (CVE-2026-156382)
