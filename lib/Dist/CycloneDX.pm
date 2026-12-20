@@ -155,7 +155,11 @@ sub _get_metadata_from_metacpan($self) {
 
     croak "${name}-${ver} not found" unless $data->{hits} && $data->{hits}{total};
 
-    $data = $data->{hits}{hits}[0]->{_source};
+    my @hits = grep { $_->{authorized} } grep { $_->{distribution} eq $name } map { $_->{_source} } $data->{hits}{hits}->@*;
+
+    croak "multiple ${name}-${ver} matched" if @hits > 1;
+
+    $data = $hits[0];
 
     return $data;
 }
