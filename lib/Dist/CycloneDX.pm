@@ -20,7 +20,7 @@ use URI::Template;
 
 use experimental qw( lexical_subs signatures );
 
-our $VERSION = 'v0.2.1';
+our $VERSION = 'v0.2.2';
 
 use namespace::clean;
 
