@@ -18,7 +18,7 @@ use Types::Common         qw( HashRef InstanceOf StrMatch );
 use URI::PackageURL;
 use URI::Template;
 
-use experimental qw( signatures );
+use experimental qw( lexical_subs signatures );
 
 our $VERSION = 'v0.2.1';
 

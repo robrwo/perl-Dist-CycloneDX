@@ -1,6 +1,8 @@
 Revision history for {{$dist->name}}:
 
 {{$NEXT}}
+  [Bug Fixes]
+  - Enable lexical_subs feature on older Perls.
 
 v0.2.0    2026-12-20 21:32:15+00:00 Europe/London
   [Security]
