@@ -138,6 +138,8 @@ This is useful for cases where another author uploaded a fix for an otherwise ab
         author  => 'ETHER',
     );
 
+This was added in v0.2.0.
+
 =attr has_author
 
 Returns true if an L</author> was specified.
