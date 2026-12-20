@@ -11,6 +11,8 @@ Revision history for {{$dist->name}}:
 
   - Improve diagnostics for the prereqs report.
 
+  - Added an alternative test script that does not require internet access.
+
 v0.1.1    2026-12-18 23:36:45+00:00 Europe/London
   [Enhancements]
   - Remove the use of Hash::Case::Lower for querying resources.

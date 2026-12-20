@@ -25,12 +25,17 @@ on 'build' => sub {
 };
 
 on 'test' => sub {
+  requires "Digest::SHA" => "0";
   requires "File::Spec" => "0";
+  requires "HTTP::Response" => "0";
+  requires "HTTP::Status" => "0";
   requires "IO::Handle" => "0";
   requires "IPC::Open3" => "0";
   requires "Module::Metadata" => "0";
+  requires "Path::Tiny" => "0";
   requires "Test2::Require::Internet" => "0";
   requires "Test2::V0" => "0";
+  requires "Test::LWP::UserAgent" => "0";
   requires "Test::More" => "0";
   requires "strict" => "0";
   requires "warnings" => "0";
@@ -38,6 +43,7 @@ on 'test' => sub {
 
 on 'test' => sub {
   recommends "CPAN::Meta" => "2.120900";
+  recommends "Digest::SHA" => "5.96";
 };
 
 on 'configure' => sub {

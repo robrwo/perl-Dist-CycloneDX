@@ -29,6 +29,7 @@ Changes for version v0.1.2 (2026-12-20)
 - Tests
     - Declare that internet is required for looking up data on metacpan.
     - Improve diagnostics for the prereqs report.
+    - Added an alternative test script that does not require internet access.
 
 See the `Changes` file for more details.
 
