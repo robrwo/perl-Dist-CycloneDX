@@ -19,13 +19,22 @@ $bom->components->add($component);
 
 This module generates a [SBOM::CycloneDX::Component](https://metacpan.org/pod/SBOM%3A%3ACycloneDX%3A%3AComponent) for a Perl distribution, based on metadata downloaded from [MetaCPAN](https://metacpan.org).
 
+# RECENT CHANGES
+
+Changes for version v0.1.3 (2026-12-20)
+
+- Bug Fixes
+    - Switched to use Cpanel::JSON::XS, since that is what SBOM::CycloneDX uses.
+
+See the `Changes` file for more details.
+
 # REQUIREMENTS
 
 This module lists the following modules as runtime dependencies:
 
 - [Carp](https://metacpan.org/pod/Carp)
+- [Cpanel::JSON::XS](https://metacpan.org/pod/Cpanel%3A%3AJSON%3A%3AXS) version 4.09 or later
 - [Email::Address::XS](https://metacpan.org/pod/Email%3A%3AAddress%3A%3AXS)
-- [JSON::MaybeXS](https://metacpan.org/pod/JSON%3A%3AMaybeXS)
 - [LWP::UserAgent](https://metacpan.org/pod/LWP%3A%3AUserAgent)
 - [Module::Load](https://metacpan.org/pod/Module%3A%3ALoad)
 - [Moo](https://metacpan.org/pod/Moo) version 1 or later

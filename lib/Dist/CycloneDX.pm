@@ -4,10 +4,10 @@ use v5.24;
 use Moo 1;
 
 use Carp qw( croak );
+use Cpanel::JSON::XS 4.09 qw( decode_json );
 use Email::Address::XS;
 use LWP::UserAgent;
 use Module::Load qw( load );
-use JSON::MaybeXS qw( decode_json );
 use SBOM::CycloneDX 1.09;
 use SBOM::CycloneDX::Component;
 use SBOM::CycloneDX::License;
