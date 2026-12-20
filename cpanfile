@@ -70,7 +70,6 @@ on 'develop' => sub {
   requires "Test::EOF" => "0";
   requires "Test::EOL" => "0";
   requires "Test::Fixme" => "0";
-  requires "Test::Kwalitee" => "1.21";
   requires "Test::MinimumVersion" => "0";
   requires "Test::MixedScripts" => "v0.3.0";
   requires "Test::Mojibake" => "0";
