@@ -3,6 +3,7 @@ package Dist::CycloneDX;
 use v5.24;
 use Moo 1;
 
+use Carp qw( croak );
 use Email::Address::XS;
 use LWP::UserAgent;
 use Module::Load qw( load );
@@ -136,9 +137,12 @@ has metadata => (
 
 sub _get_metadata_from_metacpan($self) {
 
+    my $name = $self->name;
+    my $ver  = $self->version;
+
     my $tmpl = URI::Template->new( "https://fastapi.metacpan.org/release/_search?q=distribution:{dist}+AND+version:{version}" );
 
-    my $uri = $tmpl->process( dist => $self->name, version => $self->version );
+    my $uri = $tmpl->process( dist => $name, version => $ver );
 
     my @headers = ( Accept => 'application/json', 'User-Agent' => sprintf( 'Perl-%s-%s', __PACKAGE__, $VERSION ), );
 
@@ -148,6 +152,8 @@ sub _get_metadata_from_metacpan($self) {
     return undef unless $res->is_success;
 
     $data = decode_json( $res->decoded_content );
+
+    croak "${name}-${ver} not found" unless $data->{hits} && $data->{hits}{total};
 
     $data = $data->{hits}{hits}[0]->{_source};
 

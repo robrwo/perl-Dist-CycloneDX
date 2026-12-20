@@ -4,6 +4,8 @@ Revision history for {{$dist->name}}:
   [Bug Fixes]
   - Specified a minimum version of Moo.
 
+  - Check that API results returnened something.
+
   [Tests]
   - Declare that internet is required for looking up data on metacpan.
 

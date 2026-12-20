@@ -21,10 +21,11 @@ This module generates a [SBOM::CycloneDX::Component](https://metacpan.org/pod/SB
 
 # RECENT CHANGES
 
-Changes for version v0.1.2 (2026-12-18)
+Changes for version v0.1.2 (2026-12-20)
 
 - Bug Fixes
     - Specified a minimum version of Moo.
+    - Check that API results returnened something.
 - Tests
     - Declare that internet is required for looking up data on metacpan.
     - Improve diagnostics for the prereqs report.
@@ -35,6 +36,7 @@ See the `Changes` file for more details.
 
 This module lists the following modules as runtime dependencies:
 
+- [Carp](https://metacpan.org/pod/Carp)
 - [Email::Address::XS](https://metacpan.org/pod/Email%3A%3AAddress%3A%3AXS)
 - [JSON::MaybeXS](https://metacpan.org/pod/JSON%3A%3AMaybeXS)
 - [LWP::UserAgent](https://metacpan.org/pod/LWP%3A%3AUserAgent)
