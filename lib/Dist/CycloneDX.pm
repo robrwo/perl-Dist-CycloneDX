@@ -338,7 +338,8 @@ sub _build_component($self) {
         bom_ref     => join( '@', $purl->name, $purl->version ),
         purl        => $purl,
         group       => 'CPAN',
-        licenses    => [ map { SBOM::CycloneDX::License->new( cpan_meta_to_spdx_license($_) ) } $meta->{license}->@* ],
+        licenses    => [ map { SBOM::CycloneDX::License->new( cpan_meta_to_spdx_license($_) ) }
+                         grep { $_ ne "unknown" } $meta->{license}->@* ],
         authors     => [
             map { SBOM::CycloneDX::OrganizationalContact->new( name => $_->phrase, email => $_->address ) }
             map { Email::Address::XS->parse($_) }
