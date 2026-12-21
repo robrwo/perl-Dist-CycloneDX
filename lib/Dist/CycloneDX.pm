@@ -178,7 +178,7 @@ sub _get_metadata_from_metacpan($self) {
     my $data;
 
     my $res = $self->user_agent->get( $uri, @headers ) or return undef;
-    return undef unless $res->is_success;
+    croak "request to ${uri} failed" unless $res->is_success;
 
     $data = decode_json( $res->decoded_content );
 

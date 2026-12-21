@@ -21,10 +21,10 @@ This module generates a [SBOM::CycloneDX::Component](https://metacpan.org/pod/SB
 
 # RECENT CHANGES
 
-Changes for version v0.2.1 (2026-12-20)
+Changes for version v0.2.2 (2026-12-21)
 
 - Bug Fixes
-    - Enable lexical\_subs feature on older Perls.
+    - Changed the code to die with an explicit error about network requests failing, instead of returning undef.
 
 See the `Changes` file for more details.
 
