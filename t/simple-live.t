@@ -73,4 +73,21 @@ subtest "dist for unauthorised release" => sub {
 
 };
 
+subtest "alternative extension" => sub {
+
+    my $cdx = Dist::CycloneDX->new(
+        name    => 'Term-Gnuplot',
+        version => '0.90380906',
+        author  => 'ILYAZ',
+    );
+
+    ok $cdx;
+
+    is $cdx->component->purl, "pkg:cpan/Term-Gnuplot@0.90380906?author=ILYAZ&ext=zip&repository_url=cpan.metacpan.org",
+
+    note $cdx->component->to_string;
+
+};
+
+
 done_testing;

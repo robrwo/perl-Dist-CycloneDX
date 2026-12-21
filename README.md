@@ -25,6 +25,7 @@ Changes for version v0.2.2 (2026-12-21)
 
 - Enhancements
     - Added a repository\_url attribute to coerce the download\_url. Otherwise it sets the pURL reposistory\_url qualifier (GH#1).
+    - Add the ext for alternative extensions to the pURL (GH#1).
 - Bug Fixes
     - Changed the code to die with an explicit error about network requests failing, instead of returning undef.
     - Changed to ignore "unknown" author addresses.

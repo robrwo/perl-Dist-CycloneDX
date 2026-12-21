@@ -261,6 +261,12 @@ sub _build_component($self) {
                 $download->port(undef);
             }
         }
+
+        my ($ext) = $download =~ / \. ((?: tar \.)? \w+ ) \z /ax;
+        if ($ext ne "tar.gz") {
+            $purl->qualifiers->{ext} = $ext;
+        }
+
         my $base = $download->clone;
         $base->path("/");
         if ( $base->scheme ne "https" || $base->host ne "www.cpan.org" ) {

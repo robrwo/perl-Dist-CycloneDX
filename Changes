@@ -5,6 +5,8 @@ Revision history for {{$dist->name}}:
   - Added a repository_url attribute to coerce the download_url.
     Otherwise it sets the pURL reposistory_url qualifier (GH#1).
 
+  - Add the ext for alternative extensions to the pURL (GH#1).
+
   [Bug Fixes]
   - Changed the code to die with an explicit error about network requests failing, instead of returning undef.
 
