@@ -10,6 +10,7 @@ requires "Moo" => "1";
 requires "SBOM::CycloneDX" => "1.09";
 requires "Scalar::Util" => "0";
 requires "Types::Common" => "0";
+requires "URI" => "0";
 requires "URI::PackageURL" => "0";
 requires "URI::Template" => "0";
 requires "experimental" => "0";

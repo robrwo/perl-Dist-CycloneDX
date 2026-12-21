@@ -23,8 +23,12 @@ This module generates a [SBOM::CycloneDX::Component](https://metacpan.org/pod/SB
 
 Changes for version v0.2.2 (2026-12-21)
 
+- Enhancements
+    - Added a repository\_url attribute to coerce the download\_url. Otherwise it sets the pURL reposistory\_url qualifier (GH#1).
 - Bug Fixes
     - Changed the code to die with an explicit error about network requests failing, instead of returning undef.
+- Tests
+    - Added more tests.
 
 See the `Changes` file for more details.
 
@@ -41,6 +45,7 @@ This module lists the following modules as runtime dependencies:
 - [SBOM::CycloneDX](https://metacpan.org/pod/SBOM%3A%3ACycloneDX) version 1.09 or later
 - [Scalar::Util](https://metacpan.org/pod/Scalar%3A%3AUtil)
 - [Types::Common](https://metacpan.org/pod/Types%3A%3ACommon)
+- [URI](https://metacpan.org/pod/URI)
 - [URI::PackageURL](https://metacpan.org/pod/URI%3A%3APackageURL)
 - [URI::Template](https://metacpan.org/pod/URI%3A%3ATemplate)
 - [experimental](https://metacpan.org/pod/experimental)

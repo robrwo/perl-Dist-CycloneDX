@@ -1,8 +1,15 @@
 Revision history for {{$dist->name}}:
 
 {{$NEXT}}
+  [Enhancements]
+  - Added a repository_url attribute to coerce the download_url.
+    Otherwise it sets the pURL reposistory_url qualifier (GH#1).
+
   [Bug Fixes]
   - Changed the code to die with an explicit error about network requests failing, instead of returning undef.
+
+  [Tests]
+  - Added more tests.
 
 v0.2.1    2026-12-20 23:13:25+00:00 Europe/London
   [Bug Fixes]

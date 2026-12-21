@@ -67,6 +67,8 @@ subtest "dist for unauthorised release" => sub {
 
     ok $cdx;
 
+    is $cdx->component->purl, "pkg:cpan/Net-IDN-Encode@2.501?author=ETHER&repository_url=cpan.metacpan.org";
+
     note $cdx->component->to_string;
 
 };
