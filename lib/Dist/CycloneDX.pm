@@ -335,7 +335,9 @@ sub _build_component($self) {
         licenses    => [ map { SBOM::CycloneDX::License->new( cpan_meta_to_spdx_license($_) ) } $meta->{license}->@* ],
         authors     => [
             map { SBOM::CycloneDX::OrganizationalContact->new( name => $_->phrase, email => $_->address ) }
-            map { Email::Address::XS->parse($_) } $meta->{metadata}{author}->@*
+            map { Email::Address::XS->parse($_) }
+            grep { $_ ne "unknown" }
+            $meta->{metadata}{author}->@*
         ],
         external_references => [ sort { $a->type cmp $b->type } @externs ]
     );

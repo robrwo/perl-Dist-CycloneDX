@@ -8,6 +8,8 @@ Revision history for {{$dist->name}}:
   [Bug Fixes]
   - Changed the code to die with an explicit error about network requests failing, instead of returning undef.
 
+  - Changed to ignore "unknown" author addresses.
+
   [Tests]
   - Added more tests.
 
