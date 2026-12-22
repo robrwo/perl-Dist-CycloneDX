@@ -6,6 +6,7 @@ use Moo 1;
 use Carp qw( croak );
 use Cpanel::JSON::XS 4.09 qw( decode_json );
 use Email::Address::XS;
+use List::Util qw( first );
 use LWP::UserAgent;
 use Module::CoreList ();
 use Module::Load qw( load );
@@ -317,6 +318,13 @@ sub _build_component($self) {
 
     my $dist   = $purl->name;
     my $module = $dist eq "perl" ? $self->module : $meta->{main_module};
+
+    if ($dist eq "perl") {
+        if ( my $dual = first { $_ eq "dist/" . $self->name } $meta->{metadata}{no_index}{directory}->@* ) {
+            $purl->subpath($dual);
+        }
+
+    }
 
 # Based on Dist::Zilla::Plugin::CycloneDX
 # SPDX-SnippetBegin
