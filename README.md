@@ -21,7 +21,7 @@ This module generates a [SBOM::CycloneDX::Component](https://metacpan.org/pod/SB
 
 # RECENT CHANGES
 
-Changes for version v0.2.2 (2026-12-21)
+Changes for version v0.3.0 (2026-12-22)
 
 - Enhancements
     - Added a repository\_url attribute to coerce the download\_url. Otherwise it sets the pURL reposistory\_url qualifier (GH#1).
