@@ -89,5 +89,16 @@ subtest "alternative extension" => sub {
 
 };
 
+subtest "dual life module" => sub {
+
+    my $cdx = Dist::CycloneDX->new(
+        name   => 'Devel-PPPort',
+    );
+
+    ok $cdx;
+
+    note $cdx->component->to_string;
+
+};
 
 done_testing;

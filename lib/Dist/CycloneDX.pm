@@ -7,6 +7,7 @@ use Carp qw( croak );
 use Cpanel::JSON::XS 4.09 qw( decode_json );
 use Email::Address::XS;
 use LWP::UserAgent;
+use Module::CoreList ();
 use Module::Load qw( load );
 use PerlX::Maybe qw( maybe );
 use SBOM::CycloneDX 1.09;
@@ -19,6 +20,8 @@ use Types::Common         qw( Enum HashRef InstanceOf StrMatch );
 use URI::PackageURL;
 use URI::Template;
 use URI;
+
+use version 0.77;
 
 use experimental qw( lexical_subs signatures );
 
@@ -212,12 +215,21 @@ has metadata => (
 
 sub _get_metadata_from_metacpan($self) {
 
+    my $tmpl = URI::Template->new( "https://fastapi.metacpan.org/release/_search?q=distribution:{dist}+AND+version:{version}" );
+    my $uri;
+
     my $name = $self->name;
     my $ver  = $self->version;
 
-    my $tmpl = URI::Template->new( "https://fastapi.metacpan.org/release/_search?q=distribution:{dist}+AND+version:{version}" );
+    my $core = Module::CoreList->find_version($]);
+    my $module = $self->module;
 
-    my $uri = $tmpl->process( dist => $name, version => $ver );
+    if ($core->{$module} && version->parse( $core->{$module} ) == version->parse($ver) ) {
+        $name = "perl";
+        $ver  = $];
+    }
+
+    $uri = $tmpl->process( dist => $name, version => $ver );
 
     my @headers = ( Accept => 'application/json', 'User-Agent' => sprintf( 'Perl-%s-%s', __PACKAGE__, $VERSION ), );
 
@@ -304,7 +316,7 @@ sub _build_component($self) {
     }
 
     my $dist   = $purl->name;
-    my $module = $meta->{main_module};
+    my $module = $dist eq "perl" ? $self->module : $meta->{main_module};
 
 # Based on Dist::Zilla::Plugin::CycloneDX
 # SPDX-SnippetBegin

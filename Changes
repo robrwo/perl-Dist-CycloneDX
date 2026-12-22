@@ -9,6 +9,8 @@ Revision history for {{$dist->name}}:
 
   - Changed the code to handlle missing author names.
 
+  - Handle core modules by returning an SBOM component for Perl.
+
   [Documentation]
   - Note when repository_url was added.
 
