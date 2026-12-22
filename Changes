@@ -11,6 +11,8 @@ Revision history for {{$dist->name}}:
 
   - Handle core modules by returning an SBOM component for Perl.
 
+  - Changed the distribution link to refer to the specific version.
+
   [Documentation]
   - Note when repository_url was added.
 

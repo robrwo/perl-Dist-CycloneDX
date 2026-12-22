@@ -19,7 +19,7 @@ use SBOM::CycloneDX::Util qw(cpan_meta_to_spdx_license);
 use Scalar::Util          qw( blessed );
 use Types::Common         qw( Enum HashRef InstanceOf StrMatch );
 use URI::PackageURL;
-use URI::Template;
+use URI::Template qw( template_process_to_string );
 use URI;
 
 use version 0.77;
@@ -216,9 +216,6 @@ has metadata => (
 
 sub _get_metadata_from_metacpan($self) {
 
-    my $tmpl = URI::Template->new( "https://fastapi.metacpan.org/release/_search?q=distribution:{dist}+AND+version:{version}" );
-    my $uri;
-
     my $name = $self->name;
     my $ver  = $self->version;
 
@@ -230,7 +227,11 @@ sub _get_metadata_from_metacpan($self) {
         $ver  = $];
     }
 
-    $uri = $tmpl->process( dist => $name, version => $ver );
+    my $uri = template_process_to_string(
+        "https://fastapi.metacpan.org/release/_search?q=distribution:{dist}+AND+version:{version}",
+        dist    => $name,
+        version => $ver
+    );
 
     my @headers = ( Accept => 'application/json', 'User-Agent' => sprintf( 'Perl-%s-%s', __PACKAGE__, $VERSION ), );
 
@@ -342,8 +343,15 @@ sub _build_component($self) {
 # SPDX-SnippetEnd
 
     my @externs = (
-        SBOM::CycloneDX::ExternalReference->new( type => 'distribution',        url => "https://metacpan.org/dist/${dist}" ),
-        SBOM::CycloneDX::ExternalReference->new( type => 'documentation',       url => "https://metacpan.org/pod/${module}" ),
+        SBOM::CycloneDX::ExternalReference->new(
+            type => 'distribution',
+            url  => template_process_to_string(
+                "https://metacpan.org/release/{author}/{release}",
+                author  => $meta->{author},
+                release => $meta->{name}
+            )
+          ),
+          SBOM::CycloneDX::ExternalReference->new( type => 'documentation', url => "https://metacpan.org/pod/${module}" ),
     );
 
     if ($download) {
