@@ -1,6 +1,8 @@
 Revision history for {{$dist->name}}:
 
 {{$NEXT}}
+
+v0.3.0    2026-12-22 10:48:54+00:00 Europe/London
   [Enhancements]
   - Added a repository_url attribute to coerce the download_url.
     Otherwise it sets the pURL reposistory_url qualifier (GH#1).

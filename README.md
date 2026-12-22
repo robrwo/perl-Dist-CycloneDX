@@ -19,21 +19,6 @@ $bom->components->add($component);
 
 This module generates a [SBOM::CycloneDX::Component](https://metacpan.org/pod/SBOM%3A%3ACycloneDX%3A%3AComponent) for a Perl distribution, based on metadata downloaded from [MetaCPAN](https://metacpan.org).
 
-# RECENT CHANGES
-
-Changes for version v0.3.0 (2026-12-22)
-
-- Enhancements
-    - Added a repository\_url attribute to coerce the download\_url. Otherwise it sets the pURL reposistory\_url qualifier (GH#1).
-    - Add the ext for alternative extensions to the pURL (GH#1).
-- Bug Fixes
-    - Changed the code to die with an explicit error about network requests failing, instead of returning undef.
-    - Changed to ignore "unknown" author addresses and licenses.
-- Tests
-    - Added more tests.
-
-See the `Changes` file for more details.
-
 # REQUIREMENTS
 
 This module lists the following modules as runtime dependencies:
