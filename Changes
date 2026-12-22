@@ -4,7 +4,7 @@ Revision history for {{$dist->name}}:
   [Enhancements]
   - Added the maturity attribute for filtering releases.
 
-  - Chnaged the bom_ref to user the pURL.
+  - Changed the bom_ref to user the pURL.
 
   - Use the pURL namespace for the author, instead of the qualifier.
 

@@ -25,7 +25,7 @@ Changes for version v0.4.0 (2026-12-22)
 
 - Enhancements
     - Added the maturity attribute for filtering releases.
-    - Chnaged the bom\_ref to user the pURL.
+    - Changed the bom\_ref to user the pURL.
     - Use the pURL namespace for the author, instead of the qualifier.
 - Bug Fixes
     - Changed the code to die when no filtered results matched.
