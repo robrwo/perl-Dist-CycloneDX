@@ -4,6 +4,9 @@ Revision history for {{$dist->name}}:
   [Enhancements]
   - Added the manurity attribute for filtering releases.
 
+  [Bug Fixes]
+  - Changed the code to die when no filtered results matched.
+
   [Documentation]
   - Note when repository_url was added.
 

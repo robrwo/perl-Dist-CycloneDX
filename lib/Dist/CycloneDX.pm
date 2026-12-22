@@ -240,6 +240,8 @@ sub _get_metadata_from_metacpan($self) {
 
     my @hits = grep { _filter($_) } grep { $_->{distribution} eq $name } map { $_->{_source} } $data->{hits}{hits}->@*;
 
+    croak "${name}-${ver} not found" unless @hits;
+
     croak "multiple ${name}-${ver} matched" if @hits > 1;
 
     $data = $hits[0];
