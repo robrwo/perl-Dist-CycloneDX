@@ -1,6 +1,8 @@
 Revision history for {{$dist->name}}:
 
 {{$NEXT}}
+
+v0.3.1    2026-12-22 11:41:16+00:00 Europe/London
   [Tests]
   - Fixed tests for Perl 5.44.
 

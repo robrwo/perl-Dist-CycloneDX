@@ -21,10 +21,7 @@ This module generates a [SBOM::CycloneDX::Component](https://metacpan.org/pod/SB
 
 # RECENT CHANGES
 
-Changes for version v0.3.1 (2026-12-22)
 
-- Tests
-    - Fixed tests for Perl 5.44.
 
 See the `Changes` file for more details.
 

@@ -21,7 +21,7 @@ use URI;
 
 use experimental qw( lexical_subs signatures );
 
-our $VERSION = 'v0.3.1';
+our $VERSION = 'v0.3.2';
 
 use namespace::clean;
 
