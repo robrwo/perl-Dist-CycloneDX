@@ -7,6 +7,8 @@ Revision history for {{$dist->name}}:
   [Bug Fixes]
   - Changed the code to die when no filtered results matched.
 
+  - Changed the code to handlle missing author names.
+
   [Documentation]
   - Note when repository_url was added.
 

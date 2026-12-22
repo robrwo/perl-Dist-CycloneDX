@@ -8,6 +8,7 @@ use Cpanel::JSON::XS 4.09 qw( decode_json );
 use Email::Address::XS;
 use LWP::UserAgent;
 use Module::Load qw( load );
+use PerlX::Maybe qw( maybe );
 use SBOM::CycloneDX 1.09;
 use SBOM::CycloneDX::Component;
 use SBOM::CycloneDX::License;
@@ -271,7 +272,7 @@ sub _build_component($self) {
         name    => $meta->{distribution},
         version => $meta->{version},
         qualifiers => {
-            $self->has_author ? ( author => $self->author ) : (),
+            maybe author => $self->has_author ? $self->author : undef,
         },
     );
 
@@ -366,7 +367,7 @@ sub _build_component($self) {
         licenses    => [ map { SBOM::CycloneDX::License->new( cpan_meta_to_spdx_license($_) ) }
                          grep { $_ ne "unknown" } $meta->{license}->@* ],
         authors     => [
-            map { SBOM::CycloneDX::OrganizationalContact->new( name => $_->phrase, email => $_->address ) }
+            map { SBOM::CycloneDX::OrganizationalContact->new( maybe name => $_->phrase, email => $_->address ) }
             map { Email::Address::XS->parse($_) }
             grep { $_ ne "unknown" }
             $meta->{metadata}{author}->@*
