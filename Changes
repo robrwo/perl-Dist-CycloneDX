@@ -4,6 +4,8 @@ Revision history for {{$dist->name}}:
   [Enhancements]
   - Added the maturity attribute for filtering releases.
 
+  - Added the type attribute for overriding the component type.
+
   - Changed the bom_ref to user the pURL.
 
   - Use the pURL namespace for the author, instead of the qualifier.

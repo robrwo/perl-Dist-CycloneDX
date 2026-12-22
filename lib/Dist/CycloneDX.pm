@@ -13,6 +13,7 @@ use Module::Load qw( load );
 use PerlX::Maybe qw( maybe );
 use SBOM::CycloneDX 1.09;
 use SBOM::CycloneDX::Component;
+use SBOM::CycloneDX::Enum::ComponentType;
 use SBOM::CycloneDX::License;
 use SBOM::CycloneDX::OrganizationalContact;
 use SBOM::CycloneDX::Util qw(cpan_meta_to_spdx_license);
@@ -202,6 +203,26 @@ has repository_url => (
     },
 );
 
+=attr type
+
+This is the L<component type|SBOM::CycloneDX::Enum::ComponentType>.
+
+When unset, the component type will usually default to C<library> or (for Perl itself) C<platform>.
+
+Set this to override it.
+
+=attr has_type
+
+True when L</type> is set.
+
+=cut
+
+has type => (
+    is        => 'ro',
+    isa       => Enum [ SBOM::CycloneDX::Enum::ComponentType->values ],
+    predicate => 1,
+);
+
 =attr metadata
 
 This is the metadata retrieved from the MetaCPAN API.
@@ -389,7 +410,7 @@ sub _build_component($self) {
         name        => $purl->name,
         version     => $purl->version,
         description => $meta->{abstract},
-        type        => $dist eq "perl" ? "platform" : "library",
+        type        => $self->has_type ? $self->type : ( $dist eq "perl" ? "platform" : "library" ),
         bom_ref     => $purl =~ s| \A pkg:cpan/ ||arx,
         purl        => $purl,
         group       => 'CPAN',

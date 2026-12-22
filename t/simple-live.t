@@ -34,6 +34,21 @@ subtest "dist" => sub {
 
 };
 
+subtest "dist with type override" => sub {
+
+    my $cdx = Dist::CycloneDX->new(
+        name => 'Moo',
+        type => 'framework',
+    );
+
+    ok $cdx;
+
+    is $cdx->component->type, 'framework';
+
+    note $cdx->component->to_string;
+
+};
+
 subtest "dist with module" => sub {
 
     my $cdx = Dist::CycloneDX->new(
