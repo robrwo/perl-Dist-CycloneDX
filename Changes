@@ -1,6 +1,8 @@
 Revision history for {{$dist->name}}:
 
 {{$NEXT}}
+
+v0.4.0    2026-12-22 17:25:33+00:00 Europe/London
   [Enhancements]
   - Added the maturity attribute for filtering releases.
 

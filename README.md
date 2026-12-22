@@ -21,22 +21,6 @@ This module generates a [SBOM::CycloneDX::Component](https://metacpan.org/pod/SB
 
 # RECENT CHANGES
 
-Changes for version v0.4.0 (2026-12-22)
-
-- Enhancements
-    - Added the maturity attribute for filtering releases.
-    - Added the type attribute for overriding the component type.
-    - Changed the bom\_ref to user the pURL.
-    - Use the pURL namespace for the author, instead of the qualifier.
-- Bug Fixes
-    - Changed the code to die when no filtered results matched.
-    - Changed the code to handlle missing author names.
-    - Handle core modules by returning an SBOM component for Perl.
-    - Changed the distribution link to refer to the specific version.
-- Documentation
-    - Note when repository\_url was added.
-- Tests
-    - Added more tests.
 
 See the `Changes` file for more details.
 
