@@ -285,10 +285,11 @@ sub _build_component($self) {
         type    => 'cpan',
         name    => $meta->{distribution},
         version => $meta->{version},
-        qualifiers => {
-            maybe author => $self->has_author ? $self->author : undef,
-        },
     );
+
+    if ($self->has_author) {
+        $purl->namespace( $meta->{author} );
+    }
 
     my $download = $meta->{download_url};
     if ($download) {

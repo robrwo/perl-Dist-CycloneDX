@@ -6,6 +6,8 @@ Revision history for {{$dist->name}}:
 
   - Chnaged the bom_ref to user the pURL.
 
+  - Use the pURL namespace for the author, instead of the qualifier.
+
   [Bug Fixes]
   - Changed the code to die when no filtered results matched.
 
