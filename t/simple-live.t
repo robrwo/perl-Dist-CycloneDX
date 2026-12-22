@@ -93,9 +93,12 @@ subtest "dual life module" => sub {
 
     my $cdx = Dist::CycloneDX->new(
         name   => 'Devel-PPPort',
+        repository_url => 'www.cpan.org',
     );
 
     ok $cdx;
+
+    is $cdx->component->purl, 'pkg:cpan/perl@5.042001#dist/Devel-PPPort';
 
     note $cdx->component->to_string;
 
