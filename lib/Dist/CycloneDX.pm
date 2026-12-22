@@ -29,7 +29,7 @@ use namespace::clean;
 
 =begin :prelude
 
-=for stopwords SBOM CycloneDX MetaCPAN
+=for stopwords SBOM CycloneDX MetaCPAN pURL
 
 =end :prelude
 
@@ -158,6 +158,10 @@ has author => (
 The repository_url to use as the base for the download link in the SBOM and pURL.
 
 When unset, it uses whatever is returned by the MetaCPAN API.
+
+=attr has_repository_url
+
+Returns true when L</repository_url> was specified.
 
 =cut
 
