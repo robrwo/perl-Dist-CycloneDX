@@ -21,7 +21,10 @@ This module generates a [SBOM::CycloneDX::Component](https://metacpan.org/pod/SB
 
 # RECENT CHANGES
 
+Changes for version v0.3.2 (2026-12-22)
 
+- Documentation
+    - Note when repository\_url was added.
 
 See the `Changes` file for more details.
 

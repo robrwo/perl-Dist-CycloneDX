@@ -159,6 +159,8 @@ The repository_url to use as the base for the download link in the SBOM and pURL
 
 When unset, it uses whatever is returned by the MetaCPAN API.
 
+This was added in v0.3.0.
+
 =attr has_repository_url
 
 Returns true when L</repository_url> was specified.
