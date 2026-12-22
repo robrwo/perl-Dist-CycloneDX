@@ -1,6 +1,9 @@
 Revision history for {{$dist->name}}:
 
 {{$NEXT}}
+  [Enhancements]
+  - Added the manurity attribute for filtering releases.
+
   [Documentation]
   - Note when repository_url was added.
 

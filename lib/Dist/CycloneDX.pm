@@ -14,7 +14,7 @@ use SBOM::CycloneDX::License;
 use SBOM::CycloneDX::OrganizationalContact;
 use SBOM::CycloneDX::Util qw(cpan_meta_to_spdx_license);
 use Scalar::Util          qw( blessed );
-use Types::Common         qw( HashRef InstanceOf StrMatch );
+use Types::Common         qw( Enum HashRef InstanceOf StrMatch );
 use URI::PackageURL;
 use URI::Template;
 use URI;
@@ -129,7 +129,7 @@ has version => (
 An optional CPAN author id.
 
 If an author is specified, then that author will be used to identify the module.
-Unauthorised releases will be accepted.
+Unauthorised and developer releases will be accepted.
 
 This is useful for cases where another author uploaded a fix for an otherwise abandoned module, e.g.
 
@@ -151,6 +151,23 @@ has author => (
     is        => 'ro',
     isa       => StrMatch [ qr/ \A [A-Z]+ \z/axmns ],
     predicate => 1,
+);
+
+=attr maturity
+
+This is the maturity level of the release.
+It defaults to C<released>.
+
+This is used to differentiate developer releases from the official release, when they have the same version.
+
+This was added in v0.3.2.
+
+=cut
+
+has maturity => (
+    is      => 'ro',
+    isa     => Enum [qw/ released developer /],
+    default => 'released',
 );
 
 =attr repository_url
@@ -218,7 +235,7 @@ sub _get_metadata_from_metacpan($self) {
             return $hit->{author} eq $self->author;
         }
 
-        return $hit->{authorized};
+        return $hit->{authorized} && $hit->{maturity} eq $self->maturity;
     }
 
     my @hits = grep { _filter($_) } grep { $_->{distribution} eq $name } map { $_->{_source} } $data->{hits}{hits}->@*;
