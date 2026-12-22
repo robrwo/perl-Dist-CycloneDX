@@ -2,7 +2,7 @@ Revision history for {{$dist->name}}:
 
 {{$NEXT}}
   [Enhancements]
-  - Added the manurity attribute for filtering releases.
+  - Added the maturity attribute for filtering releases.
 
   [Bug Fixes]
   - Changed the code to die when no filtered results matched.
