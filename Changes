@@ -4,6 +4,8 @@ Revision history for {{$dist->name}}:
   [Enhancements]
   - Added the maturity attribute for filtering releases.
 
+  - Chnaged the bom_ref to user the pURL.
+
   [Bug Fixes]
   - Changed the code to die when no filtered results matched.
 

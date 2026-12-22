@@ -389,7 +389,7 @@ sub _build_component($self) {
         version     => $purl->version,
         description => $meta->{abstract},
         type        => $dist eq "perl" ? "platform" : "library",
-        bom_ref     => join( '@', $purl->name, $purl->version ),
+        bom_ref     => $purl =~ s| \A pkg:cpan/ ||arx,
         purl        => $purl,
         group       => 'CPAN',
         licenses    => [ map { SBOM::CycloneDX::License->new( cpan_meta_to_spdx_license($_) ) }
