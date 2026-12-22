@@ -26,7 +26,7 @@ use version 0.77;
 
 use experimental qw( lexical_subs signatures );
 
-our $VERSION = 'v0.3.2';
+our $VERSION = 'v0.4.0';
 
 use namespace::clean;
 
@@ -165,7 +165,7 @@ It defaults to C<released>.
 
 This is used to differentiate developer releases from the official release, when they have the same version.
 
-This was added in v0.3.2.
+This was added in v0.4.0.
 
 =cut
 
