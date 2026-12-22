@@ -7,12 +7,12 @@ Dist::CycloneDX - Generate CycloneDX components from module metadata
 ```perl
 my $bom = ... # SBOM::CycloneDX object
 
-my $compoent = Dist::CycloneDX->new(
+my $cdx = Dist::CycloneDX->new(
     name    => 'Moo',
     version => '2.000000',
 );
 
-$bom->components->add($component);
+$bom->components->add( $cdx->component );
 ```
 
 # DESCRIPTION
@@ -21,6 +21,10 @@ This module generates a [SBOM::CycloneDX::Component](https://metacpan.org/pod/SB
 
 # RECENT CHANGES
 
+Changes for version v0.4.1 (2026-12-22)
+
+- Documentation
+    - Fixed an error in the SYNOPSIS.
 
 See the `Changes` file for more details.
 

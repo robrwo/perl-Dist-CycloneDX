@@ -43,12 +43,12 @@ use namespace::clean;
 
     my $bom = ... # SBOM::CycloneDX object
 
-    my $compoent = Dist::CycloneDX->new(
+    my $cdx = Dist::CycloneDX->new(
         name    => 'Moo',
         version => '2.000000',
     );
 
-    $bom->components->add($component);
+    $bom->components->add( $cdx->component );
 
 =head1 DESCRIPTION
 
