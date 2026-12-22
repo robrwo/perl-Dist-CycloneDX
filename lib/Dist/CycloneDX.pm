@@ -388,7 +388,7 @@ sub _build_component($self) {
         name        => $purl->name,
         version     => $purl->version,
         description => $meta->{abstract},
-        type        => 'library',
+        type        => $dist eq "perl" ? "platform" : "library",
         bom_ref     => join( '@', $purl->name, $purl->version ),
         purl        => $purl,
         group       => 'CPAN',
