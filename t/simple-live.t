@@ -123,7 +123,7 @@ subtest "dual life module" => sub {
 
     ok $cdx;
 
-    is $cdx->component->purl, 'pkg:cpan/perl@5.042001#dist/Devel-PPPort';
+    is $cdx->component->purl, "pkg:cpan/perl\@$]#dist/Devel-PPPort";
 
     is $cdx->component->type, 'platform';
 
