@@ -1,6 +1,8 @@
 Revision history for {{$dist->name}}:
 
 {{$NEXT}}
+
+v0.4.2    2026-12-23 00:04:16+00:00 Europe/London
   [Tests]
   - Fixed a test that used a hardcoded Perl version.
 

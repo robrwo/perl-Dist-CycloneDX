@@ -19,15 +19,6 @@ $bom->components->add( $cdx->component );
 
 This module generates a [SBOM::CycloneDX::Component](https://metacpan.org/pod/SBOM%3A%3ACycloneDX%3A%3AComponent) for a Perl distribution, based on metadata downloaded from [MetaCPAN](https://metacpan.org).
 
-# RECENT CHANGES
-
-Changes for version v0.4.2 (2026-12-23)
-
-- Tests
-    - Fixed a test that used a hardcoded Perl version.
-
-See the `Changes` file for more details.
-
 # REQUIREMENTS
 
 This module lists the following modules as runtime dependencies:
