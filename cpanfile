@@ -8,6 +8,7 @@ requires "LWP::UserAgent" => "0";
 requires "List::Util" => "0";
 requires "Module::CoreList" => "0";
 requires "Module::Load" => "0";
+requires "Module::Manifest" => "0";
 requires "Moo" => "1";
 requires "PerlX::Maybe" => "0";
 requires "SBOM::CycloneDX" => "1.09";

@@ -10,6 +10,7 @@ use List::Util qw( first );
 use LWP::UserAgent;
 use Module::CoreList ();
 use Module::Load qw( load );
+use Module::Manifest;
 use PerlX::Maybe qw( maybe );
 use SBOM::CycloneDX 1.09;
 use SBOM::CycloneDX::Component;
@@ -355,8 +356,22 @@ sub _build_component($self) {
 
         if ( $dist ne $self->name && $dist eq "perl" ) {
 
-            if ( my $dual = first { $_ eq "dist/" . $self->name } $meta->{metadata}{no_index}{directory}->@* ) {
-                $purl->subpath($dual);
+            my $uri = template_process_to_string("https://fastapi.metacpan.org/source/{author}/{release}/MANIFEST",
+                author  => $meta->{author},
+                release => $meta->{name}
+            );
+            my $res = $self->user_agent->get( $uri );
+            if ( $res->is_success ) {
+                my $manifest = Module::Manifest->new();
+                $manifest->parse( manifest => [ split /\n/, $res->decoded_content ] );
+
+                my $prefix = "\\A ( cpan | dist | ext ) \\/ " . quotemeta( $self->name ) . "\\/";
+                my $re     = qr/${prefix}/ax;
+                if ( my $file = first { $_ =~ $re } $manifest->files ) {
+                    my ($dir) = $file =~ $re;
+                    $purl->subpath( $dir . "/" . $self->name );
+                }
+
             }
 
         }
