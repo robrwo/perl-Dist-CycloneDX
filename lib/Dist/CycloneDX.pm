@@ -7,6 +7,7 @@ use Carp qw( croak );
 use Cpanel::JSON::XS 4.09 qw( decode_json );
 use Email::Address::XS;
 use List::Util qw( first );
+use LWP::Protocol::https;
 use LWP::UserAgent;
 use Module::CoreList ();
 use Module::Load qw( load );

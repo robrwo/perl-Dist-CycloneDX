@@ -4,6 +4,7 @@
 requires "Carp" => "0";
 requires "Cpanel::JSON::XS" => "4.09";
 requires "Email::Address::XS" => "0";
+requires "LWP::Protocol::https" => "0";
 requires "LWP::UserAgent" => "0";
 requires "List::Util" => "0";
 requires "Module::CoreList" => "0";
@@ -22,6 +23,7 @@ requires "namespace::clean" => "0";
 requires "perl" => "v5.24.0";
 requires "version" => "0.77";
 recommends "Cpanel::JSON::XS" => "4.84";
+recommends "LWP::Protocol::http" => "6.11";
 recommends "LWP::UserAgent" => "6.83";
 recommends "Module::Load" => "0.40";
 recommends "URI" => "5.36";

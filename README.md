@@ -26,6 +26,7 @@ Changes for version v0.4.3 (2026-12-24)
 - Bug Fixes
     - Normalised Perl versions and updated old git repositories/issue trackers.
     - Fixed handling of some core/dual-life modules on older Perls.
+    - Added explicit requirement for LWP::Protocol::https.
 
 See the `Changes` file for more details.
 
@@ -36,6 +37,7 @@ This module lists the following modules as runtime dependencies:
 - [Carp](https://metacpan.org/pod/Carp)
 - [Cpanel::JSON::XS](https://metacpan.org/pod/Cpanel%3A%3AJSON%3A%3AXS) version 4.09 or later
 - [Email::Address::XS](https://metacpan.org/pod/Email%3A%3AAddress%3A%3AXS)
+- [LWP::Protocol::https](https://metacpan.org/pod/LWP%3A%3AProtocol%3A%3Ahttps)
 - [LWP::UserAgent](https://metacpan.org/pod/LWP%3A%3AUserAgent)
 - [List::Util](https://metacpan.org/pod/List%3A%3AUtil)
 - [Module::CoreList](https://metacpan.org/pod/Module%3A%3ACoreList)
