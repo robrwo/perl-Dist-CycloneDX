@@ -1,6 +1,8 @@
 Revision history for {{$dist->name}}:
 
 {{$NEXT}}
+  [Bug Fixes]
+  - Normalised Perl versions and updated old git repositories/issue trackers.
 
 v0.4.2    2026-12-23 00:04:16+00:00 Europe/London
   [Tests]

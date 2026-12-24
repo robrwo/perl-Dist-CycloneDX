@@ -342,9 +342,23 @@ sub _build_component($self) {
     my $dist   = $purl->name;
     my $module = $dist eq "perl" ? $self->module : $meta->{main_module};
 
-    if ($dist eq "perl") {
-        if ( my $dual = first { $_ eq "dist/" . $self->name } $meta->{metadata}{no_index}{directory}->@* ) {
-            $purl->subpath($dual);
+    my $res = $meta->{metadata}{resources};
+
+    if ( $dist eq "perl" ) {
+
+        $purl->version( version->parse( $purl->version )->normal );
+
+        # Note: older versions of Perl have outdated metadata that do not always redirect.
+
+        $res->{repository}{web} = "https://github.com/Perl/perl5";
+        $res->{bugtracker}{web} = "https://github.com/Perl/perl5/issues";
+
+        if ( $dist ne $self->name && $dist eq "perl" ) {
+
+            if ( my $dual = first { $_ eq "dist/" . $self->name } $meta->{metadata}{no_index}{directory}->@* ) {
+                $purl->subpath($dual);
+            }
+
         }
 
     }
@@ -389,8 +403,6 @@ sub _build_component($self) {
         push @externs,
           SBOM::CycloneDX::ExternalReference->new( type => 'release-notes', url => "https://metacpan.org/dist/${dist}/changes" );
     }
-
-    my $res = $meta->{metadata}{resources};
 
     if ( my $repo = $res->{repository} ) {
         push @externs, SBOM::CycloneDX::ExternalReference->new( type => 'vcs', url => $repo->{web} || $repo->{url} );
