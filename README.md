@@ -19,6 +19,15 @@ $bom->components->add( $cdx->component );
 
 This module generates a [SBOM::CycloneDX::Component](https://metacpan.org/pod/SBOM%3A%3ACycloneDX%3A%3AComponent) for a Perl distribution, based on metadata downloaded from [MetaCPAN](https://metacpan.org).
 
+# RECENT CHANGES
+
+Changes for version v0.4.4 (2026-12-26)
+
+- Bug Fixes
+    - Specified a minimum version of URI::PackageURL.
+
+See the `Changes` file for more details.
+
 # REQUIREMENTS
 
 This module lists the following modules as runtime dependencies:
@@ -38,7 +47,7 @@ This module lists the following modules as runtime dependencies:
 - [Scalar::Util](https://metacpan.org/pod/Scalar%3A%3AUtil)
 - [Types::Common](https://metacpan.org/pod/Types%3A%3ACommon)
 - [URI](https://metacpan.org/pod/URI)
-- [URI::PackageURL](https://metacpan.org/pod/URI%3A%3APackageURL)
+- [URI::PackageURL](https://metacpan.org/pod/URI%3A%3APackageURL) version 2.24 or later
 - [URI::Template](https://metacpan.org/pod/URI%3A%3ATemplate)
 - [experimental](https://metacpan.org/pod/experimental)
 - [namespace::clean](https://metacpan.org/pod/namespace%3A%3Aclean)

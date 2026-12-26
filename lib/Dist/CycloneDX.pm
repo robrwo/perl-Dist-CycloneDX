@@ -21,7 +21,7 @@ use SBOM::CycloneDX::OrganizationalContact;
 use SBOM::CycloneDX::Util qw(cpan_meta_to_spdx_license);
 use Scalar::Util          qw( blessed );
 use Types::Common         qw( Enum HashRef InstanceOf StrMatch );
-use URI::PackageURL;
+use URI::PackageURL 2.24;
 use URI::Template qw( template_process_to_string );
 use URI;
 
