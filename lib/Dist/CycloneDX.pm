@@ -29,7 +29,7 @@ use version 0.77;
 
 use experimental qw( lexical_subs signatures );
 
-our $VERSION = 'v0.4.5';
+our $VERSION = 'v0.4.6';
 
 use namespace::clean;
 
