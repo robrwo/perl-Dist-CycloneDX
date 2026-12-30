@@ -21,10 +21,10 @@ This module generates a [SBOM::CycloneDX::Component](https://metacpan.org/pod/SB
 
 # RECENT CHANGES
 
-Changes for version v0.4.4 (2026-12-26)
+Changes for version v0.4.5 (2026-12-30)
 
 - Bug Fixes
-    - Specified a minimum version of URI::PackageURL.
+    - Bumped the minimum version of URI::PackageURL.
 
 See the `Changes` file for more details.
 
@@ -47,7 +47,7 @@ This module lists the following modules as runtime dependencies:
 - [Scalar::Util](https://metacpan.org/pod/Scalar%3A%3AUtil)
 - [Types::Common](https://metacpan.org/pod/Types%3A%3ACommon)
 - [URI](https://metacpan.org/pod/URI)
-- [URI::PackageURL](https://metacpan.org/pod/URI%3A%3APackageURL) version 2.24 or later
+- [URI::PackageURL](https://metacpan.org/pod/URI%3A%3APackageURL) version 2.26 or later
 - [URI::Template](https://metacpan.org/pod/URI%3A%3ATemplate)
 - [experimental](https://metacpan.org/pod/experimental)
 - [namespace::clean](https://metacpan.org/pod/namespace%3A%3Aclean)
