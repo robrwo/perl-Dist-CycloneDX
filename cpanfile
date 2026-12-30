@@ -23,10 +23,12 @@ requires "namespace::clean" => "0";
 requires "perl" => "v5.24.0";
 requires "version" => "0.77";
 recommends "Cpanel::JSON::XS" => "4.84";
+recommends "Email::Address::XS" => "1.06";
 recommends "LWP::Protocol::http" => "6.11";
 recommends "LWP::UserAgent" => "6.83";
 recommends "Module::Load" => "0.40";
 recommends "URI" => "5.36";
+recommends "URI::Template" => "0.25";
 
 on 'build' => sub {
   recommends "ExtUtils::MakeMaker" => "7.22";

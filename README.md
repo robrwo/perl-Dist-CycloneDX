@@ -25,6 +25,8 @@ Changes for version v0.4.5 (2026-12-30)
 
 - Bug Fixes
     - Bumped the minimum version of URI::PackageURL and URI::Template.
+- Security
+    - Added recommended minimum versions of some prerequisites.
 
 See the `Changes` file for more details.
 
