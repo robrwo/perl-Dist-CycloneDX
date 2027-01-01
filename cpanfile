@@ -55,6 +55,7 @@ on 'test' => sub {
 
 on 'test' => sub {
   recommends "CPAN::Meta" => "2.120900";
+  recommends "Devel::PPPort" => "3.41";
   recommends "Digest::SHA" => "5.96";
 };
 
