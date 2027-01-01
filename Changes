@@ -4,6 +4,9 @@ Revision history for {{$dist->name}}:
   [Documentation]
   - Updated copyright year.
 
+  [Tests]
+  - Fixed tests for dual-life modules that were upgraded.
+
 v0.4.5    2026-12-30 11:35:10+00:00 Europe/London
   [Bug Fixes]
   - Bumped the minimum version of URI::PackageURL and URI::Template.

@@ -25,6 +25,8 @@ Changes for version v0.4.6 (2027-01-01)
 
 - Documentation
     - Updated copyright year.
+- Tests
+    - Fixed tests for dual-life modules that were upgraded.
 
 See the `Changes` file for more details.
 

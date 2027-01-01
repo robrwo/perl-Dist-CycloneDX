@@ -36,6 +36,7 @@ on 'build' => sub {
 };
 
 on 'test' => sub {
+  requires "Devel::PPPort" => "0";
   requires "Digest::SHA" => "0";
   requires "File::Spec" => "0";
   requires "HTTP::Response" => "0";
